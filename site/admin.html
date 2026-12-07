@@ -8,9 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
   <style>
     :root {
+      /* Parâmetros visuais principais */
+      --fonte-principal: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --largura-maxima: 1320px;
+      --raio-card: 14px;
+      --raio-modal: 16px;
+      --raio-controle: 9px;
+      --raio-campo: 8px;
+      --espaco-base: 20px;
+      --transicao-padrao: 0.2s ease;
+
+      /* Paleta padrão (teal) */
       --primaria: #0d9488;
       --primaria-hover: #0f766e;
       --primaria-suave: #f0fdfa;
@@ -23,6 +35,7 @@
       --input-bg: #ffffff;
       --input-borda: #cbd5e1;
       --sombra: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --overlay-modal: rgba(15, 23, 42, 0.58);
       --ok: #059669;
       --ok-bg: #ecfdf5;
       --err: #e11d48;
@@ -70,6 +83,7 @@
       --primaria-suave: rgba(20, 184, 166, 0.14);
       --primaria-borda: rgba(20, 184, 166, 0.35);
       --sombra: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+      --overlay-modal: rgba(2, 6, 23, 0.72);
       --ok: #34d399;
       --ok-bg: rgba(16, 185, 129, 0.15);
       --err: #fb7185;
@@ -111,22 +125,21 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--fonte-principal);
       background: var(--fundo);
       color: var(--texto);
       margin: 0;
       padding: 24px 16px 56px;
       line-height: 1.45;
-      transition: background 0.2s, color 0.2s;
+      transition: background var(--transicao-padrao), color var(--transicao-padrao);
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
 
     :focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
 
-    .container { max-width: 1320px; margin: 0 auto; }
+    .container { max-width: var(--largura-maxima); margin: 0 auto; }
 
-    /* Tela de Login */
     .login-wrap {
       min-height: calc(100vh - 104px);
       display: flex;
@@ -137,14 +150,12 @@
     .loginbox.card {
       width: 100%;
       max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--borda);
-      border-radius: 16px;
+      border-radius: var(--raio-modal);
       padding: 28px 24px;
-      box-shadow: var(--sombra);
       display: flex;
       flex-direction: column;
       gap: 12px;
+      margin-bottom: 0;
     }
 
     .loginbox h2 { margin: 0; font-size: 1.3rem; font-weight: 700; }
@@ -164,11 +175,10 @@
       border-radius: 999px;
     }
 
-    /* Cabeçalho Principal */
     header.painel-header {
       background: var(--card);
       border: 1px solid var(--borda);
-      border-radius: 14px;
+      border-radius: var(--raio-card);
       padding: 20px 24px;
       box-shadow: var(--sombra);
       display: flex;
@@ -176,7 +186,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: var(--espaco-base);
     }
 
     header.painel-header h1 { margin: 4px 0 2px; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
@@ -214,7 +224,7 @@
     button, .btn {
       cursor: pointer;
       border: 1px solid transparent;
-      border-radius: 9px;
+      border-radius: var(--raio-controle);
       padding: 9px 14px;
       font-family: inherit;
       font-size: 0.84rem;
@@ -238,57 +248,15 @@
 
     button.ghost:hover, .btn-ghost:hover { background: var(--fundo); transform: none; }
 
-    .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 7px; }
-
-    /* Cards e KPIs */
     .card {
       background: var(--card);
       border: 1px solid var(--borda);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: var(--raio-card);
+      padding: var(--espaco-base);
       box-shadow: var(--sombra);
-      margin-bottom: 20px;
+      margin-bottom: var(--espaco-base);
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
-
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--borda);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--sombra);
-    }
-
-    .kpi-card span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--subtexto);
-      margin-bottom: 5px;
-    }
-
-    .kpi-card strong { font-size: 1.24rem; font-weight: 700; }
-
-    .kpi-card.destaque {
-      background: linear-gradient(135deg, var(--primaria), var(--primaria-hover));
-      border-color: transparent;
-      color: #ffffff;
-    }
-
-    .kpi-card.destaque span { color: rgba(255, 255, 255, 0.88); }
-
-    /* Formulários e Campos */
     label {
       display: flex;
       flex-direction: column;
@@ -312,7 +280,7 @@
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--input-borda);
-      border-radius: 8px;
+      border-radius: var(--raio-campo);
       font-family: inherit;
       font-size: 0.85rem;
       background: var(--input-bg);
@@ -329,69 +297,10 @@
     .err { color: var(--err); font-size: 0.82rem; font-weight: 600; margin: 4px 0 0; min-height: 18px; }
     .muted { color: var(--subtexto); font-size: 0.85rem; }
 
-    /* Tabela de Contratos */
-    .filtros-bar {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
-      gap: 12px;
-      align-items: end;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 820px) { .filtros-bar { grid-template-columns: 1fr; } }
-
-    .table-scroll {
-      overflow-x: auto;
-      border: 1px solid var(--borda);
-      border-radius: 10px;
-    }
-
-    table.samu-tb {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      min-width: 920px;
-    }
-
-    table.samu-tb th {
-      text-align: left;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
-      color: var(--subtexto);
-      background: var(--fundo);
-      padding: 11px 12px;
-      border-bottom: 2px solid var(--borda);
-      white-space: nowrap;
-    }
-
-    table.samu-tb td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--borda);
-      vertical-align: middle;
-    }
-
-    table.samu-tb tbody tr:last-child td { border-bottom: none; }
-    table.samu-tb tbody tr:hover { background: var(--primaria-suave); }
-
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    .pill-ativo { background: var(--ok-bg); color: var(--ok); }
-    .pill-distrato { background: var(--err-bg); color: var(--err); }
-    .pill-vencer { background: var(--warn-bg); color: var(--warn); }
-
-    /* Modal */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
+      background: var(--overlay-modal);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -423,24 +332,18 @@
   </style>
 </head>
 <body data-accent="teal">
-  <!-- TELA DE LOGIN -->
   <div class="login-wrap" id="loginWrap">
-    <section id="login" class="loginbox card">
+    <section id="login" class="loginbox card" hidden>
       <span class="badge-restrito">Acesso Restrito · SAMU</span>
       <h2>🔒 Área restrita</h2>
       <p class="muted">Acesso somente para o administrador.</p>
-      <label for="email">E-mail
-        <input id="email" type="email" placeholder="E-mail" autocomplete="username" />
-      </label>
-      <label for="senha">Senha
-        <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" />
-      </label>
-      <button id="entrar" type="button">Entrar</button>
+      <input id="email" type="email" placeholder="E-mail" autocomplete="username">
+      <input id="senha" type="password" placeholder="Senha" autocomplete="current-password">
+      <button id="entrar">Entrar</button>
       <p id="lmsg" class="err"></p>
     </section>
   </div>
 
-  <!-- APLICAÇÃO PRINCIPAL -->
   <div class="container" id="app" hidden>
     <header class="painel-header">
       <div>
@@ -448,7 +351,6 @@
         <h1>Área restrita — dados completos</h1>
         <p class="muted" id="who"></p>
       </div>
-
       <div class="controles-topo">
         <div class="paleta-dots" title="Escolha a cor do tema">
           <span>Cor:</span>
@@ -458,50 +360,38 @@
           <button type="button" class="dot" style="background:#4f46e5;" data-cor="indigo" aria-label="Índigo"></button>
           <button type="button" class="dot" style="background:#e11d48;" data-cor="rosa" aria-label="Rosa"></button>
         </div>
-
         <button type="button" class="ghost" id="btnTema">Modo Escuro</button>
-
         <div class="actions">
-          <button id="novo" type="button">+ Novo contrato</button>
-          <button id="imp" class="ghost" type="button">📥 Importar planilha</button>
-          <input id="file" type="file" accept=".xlsx,.xlsm" hidden />
-          <button id="sair" class="ghost" type="button">Sair</button>
+          <button id="novo">+ Novo contrato</button>
+          <button id="imp" class="ghost">📥 Importar planilha</button>
+          <input id="file" type="file" accept=".xlsx,.xlsm" hidden>
+          <button id="sair" class="ghost">Sair</button>
         </div>
       </div>
     </header>
-
-    <main>
-      <p id="msg" class="muted"></p>
-      <div id="dash"></div>
-    </main>
+    <main><p id="msg" class="muted"></p><div id="dash"></div></main>
   </div>
 
-  <!-- MODAL DE CONTRATO -->
   <div id="modal" class="modal" hidden>
     <form id="form" class="card">
       <h2 id="mt">Contrato</h2>
       <div class="grid">
-        <label>Nome *<input id="m-nome" required /></label>
-        <label>CPF<input id="m-cpf" inputmode="numeric" placeholder="000.000.000-00" /></label>
-        <label>Matrícula<input id="m-matricula" /></label>
-        <label>Vínculo<input id="m-vinc" /></label>
-        <label>Cargo<input id="m-cargo" list="dl-cargo" /></label>
-        <label>Perfil<input id="m-perfil" list="dl-perfil" /></label>
-        <label>Setor<input id="m-setor" list="dl-setor" /></label>
-        <label>Nº do processo<input id="m-processo" placeholder="SES-PRO-2025/00000" /></label>
-        <label>Início do contrato *<input id="m-inicio" type="date" required /></label>
-        <label>Término do contrato *<input id="m-termino" type="date" required /></label>
-        <label class="full">Observação<input id="m-obs" /></label>
-        <label class="full chk"><input id="m-distrato" type="checkbox" /> Distrato</label>
+        <label>Nome *<input id="m-nome" required></label>
+        <label>CPF<input id="m-cpf" inputmode="numeric" placeholder="000.000.000-00"></label>
+        <label>Matrícula<input id="m-matricula"></label>
+        <label>Vínculo<input id="m-vinc"></label>
+        <label>Cargo<input id="m-cargo" list="dl-cargo"></label>
+        <label>Perfil<input id="m-perfil" list="dl-perfil"></label>
+        <label>Setor<input id="m-setor" list="dl-setor"></label>
+        <label>Nº do processo<input id="m-processo" placeholder="SES-PRO-2025/00000"></label>
+        <label>Início do contrato *<input id="m-inicio" type="date" required></label>
+        <label>Término do contrato *<input id="m-termino" type="date" required></label>
+        <label class="full">Observação<input id="m-obs"></label>
+        <label class="full chk"><input id="m-distrato" type="checkbox"> Distrato</label>
       </div>
-      <datalist id="dl-cargo"></datalist>
-      <datalist id="dl-perfil"></datalist>
-      <datalist id="dl-setor"></datalist>
+      <datalist id="dl-cargo"></datalist><datalist id="dl-perfil"></datalist><datalist id="dl-setor"></datalist>
       <p id="fmsg" class="err"></p>
-      <div class="actions">
-        <button type="submit">Salvar</button>
-        <button type="button" id="cancel" class="ghost">Cancelar</button>
-      </div>
+      <div class="actions"><button type="submit">Salvar</button><button type="button" id="cancel" class="ghost">Cancelar</button></div>
     </form>
   </div>
 
@@ -538,76 +428,29 @@
         });
       });
 
-      // Garante que ao entrar, a tela de login desapareça completamente
-      window.setAreaRestritaVisivel = function (autenticado, usuarioEmail = "") {
-        const loginWrap = document.getElementById("loginWrap");
-        const loginSec = document.getElementById("login");
-        const appEl = document.getElementById("app");
-        const whoEl = document.getElementById("who");
-        const senhaEl = document.getElementById("senha");
+      const loginWrap = document.getElementById("loginWrap");
+      const loginSec = document.getElementById("login");
+      const appEl = document.getElementById("app");
 
-        if (autenticado) {
-          if (loginWrap) {
-            loginWrap.hidden = true;
-            loginWrap.style.display = "none";
-          }
-          if (loginSec) {
-            loginSec.hidden = true;
-            loginSec.style.display = "none";
-          }
-          if (appEl) {
-            appEl.hidden = false;
-            appEl.style.display = "block";
-          }
-          if (whoEl && usuarioEmail) {
-            whoEl.textContent = "Administrador autenticado: " + usuarioEmail;
-          }
-          if (senhaEl) {
-            senhaEl.value = "";
-          }
-        } else {
-          if (appEl) {
-            appEl.hidden = true;
-            appEl.style.display = "none";
-          }
-          if (loginWrap) {
-            loginWrap.hidden = false;
-            loginWrap.style.display = "flex";
-          }
-          if (loginSec) {
-            loginSec.hidden = false;
-            loginSec.style.display = "flex";
-          }
+      function syncVisibilidade() {
+        const logado = appEl && !appEl.hidden;
+        if (loginWrap) {
+          loginWrap.hidden = logado;
+          loginWrap.style.display = logado ? "none" : "flex";
         }
-      };
-
-      // Integração auxiliar caso o botão Entrar seja disparado antes ou sem listener externo
-      const entrarBtn = document.getElementById("entrar");
-      if (entrarBtn) {
-        entrarBtn.addEventListener("click", () => {
-          const emailVal = (document.getElementById("email")?.value || "").trim();
-          const senhaVal = document.getElementById("senha")?.value || "";
-          const lmsg = document.getElementById("lmsg");
-          if (!emailVal || !senhaVal) {
-            if (lmsg) lmsg.textContent = "Preencha e-mail e senha.";
-            return;
-          }
-          // Se admin.js não assumir por evento próprio, o hook abaixo pode ser chamado por ele
-          if (typeof window.__onLoginSolicitado === "function") {
-            window.__onLoginSolicitado(emailVal, senhaVal);
-          }
-        });
+        if (loginSec) {
+          loginSec.style.display = logado ? "none" : "flex";
+        }
+        if (appEl) {
+          appEl.style.display = logado ? "block" : "none";
+        }
       }
 
-      const cancelBtn = document.getElementById("cancel");
-      if (cancelBtn) {
-        cancelBtn.addEventListener("click", () => {
-          const modal = document.getElementById("modal");
-          if (modal) {
-            modal.hidden = true;
-            modal.style.display = "none";
-          }
-        });
+      if (appEl && loginSec) {
+        const observer = new MutationObserver(syncVisibilidade);
+        observer.observe(appEl, { attributes: true, attributeFilter: ["hidden"] });
+        observer.observe(loginSec, { attributes: true, attributeFilter: ["hidden"] });
+        syncVisibilidade();
       }
     })();
   </script>
