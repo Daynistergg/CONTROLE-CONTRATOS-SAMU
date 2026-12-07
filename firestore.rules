@@ -5,7 +5,7 @@ service cloud.firestore {
     // TROQUE pelo e-mail do administrador (o mesmo usuário criado em Authentication)
     function isAdmin() {
       return request.auth != null
-          && request.auth.token.email.lower() == 'seu-email@exemplo.com';
+          && request.auth.token.email.lower() == 'daisy_jacira@hotmail.com';
     }
 
     // Dados COMPLETOS: somente o administrador lê e escreve
