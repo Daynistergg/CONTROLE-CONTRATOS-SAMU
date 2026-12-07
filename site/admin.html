@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Área restrita — Contratos SAMU</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="loginbox card">
+  <h2>🔒 Área restrita</h2>
+  <p class="muted">Acesso somente para o administrador.</p>
+  <input id="email" type="email" placeholder="E-mail" autocomplete="username">
+  <input id="senha" type="password" placeholder="Senha" autocomplete="current-password">
+  <button id="entrar">Entrar</button>
+  <p id="lmsg" class="err"></p>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div>
+      <h1>Área restrita — dados completos</h1>
+      <p class="muted" id="who"></p>
+    </div>
+    <div class="actions">
+      <button id="novo">+ Novo contrato</button>
+      <button id="imp" class="ghost">📥 Importar planilha</button>
+      <input id="file" type="file" accept=".xlsx,.xlsm" hidden>
+      <button id="sair" class="ghost">Sair</button>
+    </div>
+  </header>
+  <main><p id="msg" class="muted"></p><div id="dash"></div></main>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <form id="form" class="card">
+    <h2 id="mt">Contrato</h2>
+    <div class="grid">
+      <label>Nome *<input id="m-nome" required></label>
+      <label>CPF<input id="m-cpf" inputmode="numeric" placeholder="000.000.000-00"></label>
+      <label>Matrícula<input id="m-matricula"></label>
+      <label>Vínculo<input id="m-vinc"></label>
+      <label>Cargo<input id="m-cargo" list="dl-cargo"></label>
+      <label>Perfil<input id="m-perfil" list="dl-perfil"></label>
+      <label>Setor<input id="m-setor" list="dl-setor"></label>
+      <label>Nº do processo<input id="m-processo" placeholder="SES-PRO-2025/00000"></label>
+      <label>Início do contrato *<input id="m-inicio" type="date" required></label>
+      <label>Término do contrato *<input id="m-termino" type="date" required></label>
+      <label class="full">Observação<input id="m-obs"></label>
+      <label class="full chk"><input id="m-distrato" type="checkbox"> Distrato</label>
+    </div>
+    <datalist id="dl-cargo"></datalist><datalist id="dl-perfil"></datalist><datalist id="dl-setor"></datalist>
+    <p id="fmsg" class="err"></p>
+    <div class="actions"><button type="submit">Salvar</button><button type="button" id="cancel" class="ghost">Cancelar</button></div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<script src="dashboard.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

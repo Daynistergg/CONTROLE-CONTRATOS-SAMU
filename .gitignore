@@ -1,0 +1,4 @@
+# Nunca envie a planilha original (contém CPF completo) para o GitHub
+*.xlsx
+*.xls
+*.csv

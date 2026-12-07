@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // TROQUE pelo e-mail do administrador (o mesmo usuário criado em Authentication)
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.token.email.lower() == 'seu-email@exemplo.com';
+    }
+
+    // Dados COMPLETOS: somente o administrador lê e escreve
+    match /contratos/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Dados MASCARADOS (LGPD): qualquer pessoa lê; somente o administrador escreve
+    match /contratos_publico/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Todo o resto é negado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
