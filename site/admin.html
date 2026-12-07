@@ -1,65 +1,621 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Área restrita — Contratos SAMU</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Área restrita — Contratos SAMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --primaria: #0d9488;
+      --primaria-hover: #0f766e;
+      --primaria-suave: #f0fdfa;
+      --primaria-borda: #99f6e4;
+      --fundo: #f8fafc;
+      --card: #ffffff;
+      --texto: #0f172a;
+      --subtexto: #64748b;
+      --borda: #e2e8f0;
+      --input-bg: #ffffff;
+      --input-borda: #cbd5e1;
+      --sombra: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --err: #e11d48;
+      --err-bg: #fff1f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+    }
+
+    body[data-accent="azul"] {
+      --primaria: #2563eb;
+      --primaria-hover: #1d4ed8;
+      --primaria-suave: #eff6ff;
+      --primaria-borda: #bfdbfe;
+    }
+
+    body[data-accent="esmeralda"] {
+      --primaria: #059669;
+      --primaria-hover: #047857;
+      --primaria-suave: #ecfdf5;
+      --primaria-borda: #a7f3d0;
+    }
+
+    body[data-accent="indigo"] {
+      --primaria: #4f46e5;
+      --primaria-hover: #4338ca;
+      --primaria-suave: #eef2ff;
+      --primaria-borda: #c7d2fe;
+    }
+
+    body[data-accent="rosa"] {
+      --primaria: #e11d48;
+      --primaria-hover: #be123c;
+      --primaria-suave: #fff1f2;
+      --primaria-borda: #fecdd3;
+    }
+
+    body.dark {
+      --fundo: #0b1120;
+      --card: #111827;
+      --texto: #f1f5f9;
+      --subtexto: #94a3b8;
+      --borda: #1e293b;
+      --input-bg: #0f172a;
+      --input-borda: #334155;
+      --primaria-suave: rgba(20, 184, 166, 0.14);
+      --primaria-borda: rgba(20, 184, 166, 0.35);
+      --sombra: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.15);
+      --err: #fb7185;
+      --err-bg: rgba(244, 63, 94, 0.15);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+    }
+
+    body.dark[data-accent="azul"] {
+      --primaria: #3b82f6;
+      --primaria-hover: #60a5fa;
+      --primaria-suave: rgba(59, 130, 246, 0.16);
+      --primaria-borda: rgba(59, 130, 246, 0.35);
+    }
+
+    body.dark[data-accent="esmeralda"] {
+      --primaria: #10b981;
+      --primaria-hover: #34d399;
+      --primaria-suave: rgba(16, 185, 129, 0.16);
+      --primaria-borda: rgba(16, 185, 129, 0.35);
+    }
+
+    body.dark[data-accent="indigo"] {
+      --primaria: #6366f1;
+      --primaria-hover: #818cf8;
+      --primaria-suave: rgba(99, 102, 241, 0.16);
+      --primaria-borda: rgba(99, 102, 241, 0.35);
+    }
+
+    body.dark[data-accent="rosa"] {
+      --primaria: #f43f5e;
+      --primaria-hover: #fb7185;
+      --primaria-suave: rgba(244, 63, 94, 0.16);
+      --primaria-borda: rgba(244, 63, 94, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      margin: 0;
+      padding: 24px 16px 56px;
+      line-height: 1.45;
+      transition: background 0.2s, color 0.2s;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+
+    .container { max-width: 1320px; margin: 0 auto; }
+
+    /* Tela de Login */
+    .login-wrap {
+      min-height: calc(100vh - 104px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loginbox.card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .loginbox h2 { margin: 0; font-size: 1.3rem; font-weight: 700; }
+    .loginbox p.muted { margin: 0 0 6px; font-size: 0.86rem; color: var(--subtexto); }
+
+    .badge-restrito {
+      display: inline-block;
+      width: fit-content;
+      background: var(--primaria-suave);
+      color: var(--primaria);
+      border: 1px solid var(--primaria-borda);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Cabeçalho Principal */
+    header.painel-header {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    header.painel-header h1 { margin: 4px 0 2px; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    header.painel-header p.muted { margin: 0; font-size: 0.85rem; color: var(--subtexto); }
+
+    .controles-topo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .paleta-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--fundo);
+      border: 1px solid var(--borda);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .paleta-dots span { font-size: 0.72rem; font-weight: 600; color: var(--subtexto); margin-right: 2px; }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s;
+    }
+
+    .dot:hover { transform: scale(1.15); }
+    .dot.active { border-color: var(--texto); transform: scale(1.15); }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    button, .btn {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--primaria);
+      color: #ffffff;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:hover, .btn:hover { background: var(--primaria-hover); transform: translateY(-1px); }
+
+    button.ghost, .btn-ghost {
+      background: transparent;
+      border-color: var(--borda);
+      color: var(--texto);
+    }
+
+    button.ghost:hover, .btn-ghost:hover { background: var(--fundo); transform: none; }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 7px; }
+
+    /* Cards e KPIs */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--sombra);
+      margin-bottom: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--sombra);
+    }
+
+    .kpi-card span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--subtexto);
+      margin-bottom: 5px;
+    }
+
+    .kpi-card strong { font-size: 1.24rem; font-weight: 700; }
+
+    .kpi-card.destaque {
+      background: linear-gradient(135deg, var(--primaria), var(--primaria-hover));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .kpi-card.destaque span { color: rgba(255, 255, 255, 0.88); }
+
+    /* Formulários e Campos */
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--subtexto);
+    }
+
+    label.chk {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      color: var(--texto);
+      cursor: pointer;
+    }
+
+    label.chk input[type="checkbox"] { width: auto; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--input-borda);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      background: var(--input-bg);
+      color: var(--texto);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primaria);
+      box-shadow: 0 0 0 3px var(--primaria-suave);
+    }
+
+    .err { color: var(--err); font-size: 0.82rem; font-weight: 600; margin: 4px 0 0; min-height: 18px; }
+    .muted { color: var(--subtexto); font-size: 0.85rem; }
+
+    /* Tabela de Contratos */
+    .filtros-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 820px) { .filtros-bar { grid-template-columns: 1fr; } }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+    }
+
+    table.samu-tb {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 920px;
+    }
+
+    table.samu-tb th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--subtexto);
+      background: var(--fundo);
+      padding: 11px 12px;
+      border-bottom: 2px solid var(--borda);
+      white-space: nowrap;
+    }
+
+    table.samu-tb td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--borda);
+      vertical-align: middle;
+    }
+
+    table.samu-tb tbody tr:last-child td { border-bottom: none; }
+    table.samu-tb tbody tr:hover { background: var(--primaria-suave); }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .pill-ativo { background: var(--ok-bg); color: var(--ok); }
+    .pill-distrato { background: var(--err-bg); color: var(--err); }
+    .pill-vencer { background: var(--warn-bg); color: var(--warn); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+
+    .modal form.card {
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: 0;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal form.card h2 { margin: 0 0 14px; font-size: 1.05rem; }
+
+    .modal .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) { .modal .grid { grid-template-columns: 1fr; } }
+
+    .modal .full { grid-column: 1 / -1; }
+    .modal .actions { justify-content: flex-end; margin-top: 12px; }
+  </style>
 </head>
-<body>
-<section id="login" class="loginbox card">
-  <h2>🔒 Área restrita</h2>
-  <p class="muted">Acesso somente para o administrador.</p>
-  <input id="email" type="email" placeholder="E-mail" autocomplete="username">
-  <input id="senha" type="password" placeholder="Senha" autocomplete="current-password">
-  <button id="entrar">Entrar</button>
-  <p id="lmsg" class="err"></p>
-</section>
+<body data-accent="teal">
+  <!-- TELA DE LOGIN -->
+  <div class="login-wrap" id="loginWrap">
+    <section id="login" class="loginbox card">
+      <span class="badge-restrito">Acesso Restrito · SAMU</span>
+      <h2>🔒 Área restrita</h2>
+      <p class="muted">Acesso somente para o administrador.</p>
+      <label for="email">E-mail
+        <input id="email" type="email" placeholder="E-mail" autocomplete="username" />
+      </label>
+      <label for="senha">Senha
+        <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" />
+      </label>
+      <button id="entrar" type="button">Entrar</button>
+      <p id="lmsg" class="err"></p>
+    </section>
+  </div>
 
-<div id="app" hidden>
-  <header>
-    <div>
-      <h1>Área restrita — dados completos</h1>
-      <p class="muted" id="who"></p>
-    </div>
-    <div class="actions">
-      <button id="novo">+ Novo contrato</button>
-      <button id="imp" class="ghost">📥 Importar planilha</button>
-      <input id="file" type="file" accept=".xlsx,.xlsm" hidden>
-      <button id="sair" class="ghost">Sair</button>
-    </div>
-  </header>
-  <main><p id="msg" class="muted"></p><div id="dash"></div></main>
-</div>
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <div class="container" id="app" hidden>
+    <header class="painel-header">
+      <div>
+        <span class="badge-restrito">Gestão de Contratos · SAMU</span>
+        <h1>Área restrita — dados completos</h1>
+        <p class="muted" id="who"></p>
+      </div>
 
-<div id="modal" class="modal" hidden>
-  <form id="form" class="card">
-    <h2 id="mt">Contrato</h2>
-    <div class="grid">
-      <label>Nome *<input id="m-nome" required></label>
-      <label>CPF<input id="m-cpf" inputmode="numeric" placeholder="000.000.000-00"></label>
-      <label>Matrícula<input id="m-matricula"></label>
-      <label>Vínculo<input id="m-vinc"></label>
-      <label>Cargo<input id="m-cargo" list="dl-cargo"></label>
-      <label>Perfil<input id="m-perfil" list="dl-perfil"></label>
-      <label>Setor<input id="m-setor" list="dl-setor"></label>
-      <label>Nº do processo<input id="m-processo" placeholder="SES-PRO-2025/00000"></label>
-      <label>Início do contrato *<input id="m-inicio" type="date" required></label>
-      <label>Término do contrato *<input id="m-termino" type="date" required></label>
-      <label class="full">Observação<input id="m-obs"></label>
-      <label class="full chk"><input id="m-distrato" type="checkbox"> Distrato</label>
-    </div>
-    <datalist id="dl-cargo"></datalist><datalist id="dl-perfil"></datalist><datalist id="dl-setor"></datalist>
-    <p id="fmsg" class="err"></p>
-    <div class="actions"><button type="submit">Salvar</button><button type="button" id="cancel" class="ghost">Cancelar</button></div>
-  </form>
-</div>
+      <div class="controles-topo">
+        <div class="paleta-dots" title="Escolha a cor do tema">
+          <span>Cor:</span>
+          <button type="button" class="dot active" style="background:#0d9488;" data-cor="teal" aria-label="Verde-azulado"></button>
+          <button type="button" class="dot" style="background:#2563eb;" data-cor="azul" aria-label="Azul"></button>
+          <button type="button" class="dot" style="background:#059669;" data-cor="esmeralda" aria-label="Esmeralda"></button>
+          <button type="button" class="dot" style="background:#4f46e5;" data-cor="indigo" aria-label="Índigo"></button>
+          <button type="button" class="dot" style="background:#e11d48;" data-cor="rosa" aria-label="Rosa"></button>
+        </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="config.js"></script>
-<script src="dashboard.js"></script>
-<script type="module" src="admin.js"></script>
+        <button type="button" class="ghost" id="btnTema">Modo Escuro</button>
+
+        <div class="actions">
+          <button id="novo" type="button">+ Novo contrato</button>
+          <button id="imp" class="ghost" type="button">📥 Importar planilha</button>
+          <input id="file" type="file" accept=".xlsx,.xlsm" hidden />
+          <button id="sair" class="ghost" type="button">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <p id="msg" class="muted"></p>
+      <div id="dash"></div>
+    </main>
+  </div>
+
+  <!-- MODAL DE CONTRATO -->
+  <div id="modal" class="modal" hidden>
+    <form id="form" class="card">
+      <h2 id="mt">Contrato</h2>
+      <div class="grid">
+        <label>Nome *<input id="m-nome" required /></label>
+        <label>CPF<input id="m-cpf" inputmode="numeric" placeholder="000.000.000-00" /></label>
+        <label>Matrícula<input id="m-matricula" /></label>
+        <label>Vínculo<input id="m-vinc" /></label>
+        <label>Cargo<input id="m-cargo" list="dl-cargo" /></label>
+        <label>Perfil<input id="m-perfil" list="dl-perfil" /></label>
+        <label>Setor<input id="m-setor" list="dl-setor" /></label>
+        <label>Nº do processo<input id="m-processo" placeholder="SES-PRO-2025/00000" /></label>
+        <label>Início do contrato *<input id="m-inicio" type="date" required /></label>
+        <label>Término do contrato *<input id="m-termino" type="date" required /></label>
+        <label class="full">Observação<input id="m-obs" /></label>
+        <label class="full chk"><input id="m-distrato" type="checkbox" /> Distrato</label>
+      </div>
+      <datalist id="dl-cargo"></datalist>
+      <datalist id="dl-perfil"></datalist>
+      <datalist id="dl-setor"></datalist>
+      <p id="fmsg" class="err"></p>
+      <div class="actions">
+        <button type="submit">Salvar</button>
+        <button type="button" id="cancel" class="ghost">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const temaSalvo = localStorage.getItem("samu-tema");
+      const corSalva = localStorage.getItem("samu-cor");
+      if (temaSalvo === "dark") body.classList.add("dark");
+      if (corSalva) {
+        body.setAttribute("data-accent", corSalva);
+        document.querySelectorAll(".dot").forEach((d) => d.classList.toggle("active", d.dataset.cor === corSalva));
+      }
+
+      const btnTema = document.getElementById("btnTema");
+      function syncTema() {
+        btnTema.textContent = body.classList.contains("dark") ? "Modo Claro" : "Modo Escuro";
+      }
+      syncTema();
+
+      btnTema.addEventListener("click", () => {
+        body.classList.toggle("dark");
+        localStorage.setItem("samu-tema", body.classList.contains("dark") ? "dark" : "light");
+        syncTema();
+      });
+
+      document.querySelectorAll(".dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const cor = dot.dataset.cor;
+          body.setAttribute("data-accent", cor);
+          localStorage.setItem("samu-cor", cor);
+          document.querySelectorAll(".dot").forEach((d) => d.classList.remove("active"));
+          dot.classList.add("active");
+        });
+      });
+
+      // Garante que ao entrar, a tela de login desapareça completamente
+      window.setAreaRestritaVisivel = function (autenticado, usuarioEmail = "") {
+        const loginWrap = document.getElementById("loginWrap");
+        const loginSec = document.getElementById("login");
+        const appEl = document.getElementById("app");
+        const whoEl = document.getElementById("who");
+        const senhaEl = document.getElementById("senha");
+
+        if (autenticado) {
+          if (loginWrap) {
+            loginWrap.hidden = true;
+            loginWrap.style.display = "none";
+          }
+          if (loginSec) {
+            loginSec.hidden = true;
+            loginSec.style.display = "none";
+          }
+          if (appEl) {
+            appEl.hidden = false;
+            appEl.style.display = "block";
+          }
+          if (whoEl && usuarioEmail) {
+            whoEl.textContent = "Administrador autenticado: " + usuarioEmail;
+          }
+          if (senhaEl) {
+            senhaEl.value = "";
+          }
+        } else {
+          if (appEl) {
+            appEl.hidden = true;
+            appEl.style.display = "none";
+          }
+          if (loginWrap) {
+            loginWrap.hidden = false;
+            loginWrap.style.display = "flex";
+          }
+          if (loginSec) {
+            loginSec.hidden = false;
+            loginSec.style.display = "flex";
+          }
+        }
+      };
+
+      // Integração auxiliar caso o botão Entrar seja disparado antes ou sem listener externo
+      const entrarBtn = document.getElementById("entrar");
+      if (entrarBtn) {
+        entrarBtn.addEventListener("click", () => {
+          const emailVal = (document.getElementById("email")?.value || "").trim();
+          const senhaVal = document.getElementById("senha")?.value || "";
+          const lmsg = document.getElementById("lmsg");
+          if (!emailVal || !senhaVal) {
+            if (lmsg) lmsg.textContent = "Preencha e-mail e senha.";
+            return;
+          }
+          // Se admin.js não assumir por evento próprio, o hook abaixo pode ser chamado por ele
+          if (typeof window.__onLoginSolicitado === "function") {
+            window.__onLoginSolicitado(emailVal, senhaVal);
+          }
+        });
+      }
+
+      const cancelBtn = document.getElementById("cancel");
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", () => {
+          const modal = document.getElementById("modal");
+          if (modal) {
+            modal.hidden = true;
+            modal.style.display = "none";
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="dashboard.js"></script>
+  <script type="module" src="admin.js"></script>
 </body>
 </html>
