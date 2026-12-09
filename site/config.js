@@ -1,5 +1,5 @@
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCPntga8E0HHo-fQrCkoUWMCTHpoAjbC5Y",
+  apiKey: "AIzaSyDaVODkXFdqbqIcxIF5kLut3AL8Y6qjNR8",
   authDomain: "controle-contratos-samu.firebaseapp.com",
   projectId: "controle-contratos-samu",
   storageBucket: "controle-contratos-samu.firebasestorage.app",
